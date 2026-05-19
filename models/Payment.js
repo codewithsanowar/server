@@ -1,0 +1,46 @@
+import mongoose from "mongoose";
+import Razorpay from "razorpay";
+
+const Schema = new mongoose.Schema(
+    {
+        razorpay_order_id: {
+            type: String,
+            required: true,
+        },
+        razorpay_payment_id: {
+            type: String,
+            required: true,
+        },
+        razorpay_signature: {
+            type: String,
+            required: true,
+        },
+
+        // For analytics / premium-users page
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'user',
+            required: true,
+        },
+        course: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Courses',
+            required: true,
+        },
+
+        createdAt: {
+            type: Date,
+            default: Date.now,
+        },
+    },
+    {
+        timestamps: false,
+    }
+);
+
+
+
+
+
+export const Payment = mongoose.model("Payment", Schema);
+
